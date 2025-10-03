@@ -7,12 +7,12 @@ class PersonasController {
     private $model;
 
     public function __construct() {
+        AuthMiddleware::requiereAutenticacion();
         $this->model = new PersonaModel();
     }
 
     public function index() {
-        AuthMiddleware::requiereAutenticacion();
-        
+         
         $personas = $this->model->obtenerTodos();
         $title = 'Lista de Personas';
         $css_specific = 'persona';
