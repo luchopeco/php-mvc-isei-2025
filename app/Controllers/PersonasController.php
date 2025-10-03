@@ -1,6 +1,7 @@
 <?php
 namespace App\Controllers;
 use App\Models\PersonaModel;
+use App\Middleware\AuthMiddleware;
 
 class PersonasController {
     private $model;
@@ -10,6 +11,8 @@ class PersonasController {
     }
 
     public function index() {
+        AuthMiddleware::requiereAutenticacion();
+        
         $personas = $this->model->obtenerTodos();
         $title = 'Lista de Personas';
         $css_specific = 'persona';

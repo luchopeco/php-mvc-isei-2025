@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../app/config.php';
+require_once __DIR__ . '/../app/init.php';
 spl_autoload_register(function ($class) {
     $class = str_replace('App\\', '', $class);
     $class = str_replace('\\', DIRECTORY_SEPARATOR, $class);
